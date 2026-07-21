@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تنظیم اساتذہ پاکستان — ضلعی کارکردگی رپورٹ</title>
+<meta name="description" content="تنظیم اساتذہ پاکستان کی ضلعی کارکردگی رپورٹنگ پورٹل">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400..700&family=Noto+Naskh+Arabic:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- ===== Header ===== -->
+  <header class="app-header">
+    <div class="header-brand">
+      <div class="brand-mark" aria-hidden="true">ت</div>
+      <div class="brand-text">
+        <h1>تنظیم اساتذہ پاکستان</h1>
+        <p>ضلعی کارکردگی رپورٹ پورٹل</p>
+      </div>
+    </div>
+    <div class="header-meta">
+      <div class="report-id">
+        <span class="report-id-label">دستاویز نمبر</span>
+        <span class="report-id-value" id="reportId">—</span>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <span class="progress-label"><span id="progressPercent">0</span>٪ مکمل</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-body">
+
+    <!-- ===== Sidebar navigation ===== -->
+    <nav class="side-nav" id="sideNav" aria-label="رپورٹ کے حصے">
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="sideNavList">
+        <span id="navToggleLabel">حصے دیکھیں</span>
+        <svg width="16" height="16" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <ol class="nav-list" id="sideNavList">
+        <!-- populated by JS also, but pre-rendered for no-js fallback -->
+      </ol>
+    </nav>
+
+    <!-- ===== Main form ===== -->
+    <main class="main-content">
+      <form id="reportForm" novalidate>
+
+        <!-- ================= SECTION 0: Basic District Info ================= -->
+        <section class="report-section" id="sec-0" data-section-title="بنیادی ضلعی معلومات">
+          <button type="button" class="section-header" data-target="sec-0">
+            <span class="section-number" data-num="۰">۰</span>
+            <span class="section-title-block">
+              <span class="section-title">بنیادی ضلعی معلومات</span>
+              <span class="section-sub">ضلع، صدر، سیکرٹری اور رابطہ کی تفصیل</span>
+            </span>
+            <span class="section-status" data-status-for="sec-0">نامکمل</span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="section-body" data-body="sec-0">
+            <div class="field-grid">
+              <div class="field">
+                <label for="districtName">ضلع کا نام <span class="req">*</span></label>
+                <input type="text" id="districtName" name="districtName" required autocomplete="off">
+                <span class="field-error"></span>
+              </div>
+              <div class="field">
+                <label for="province">صوبہ <span class="req">*</span></label>
+                <select id="province" name="province" required>
+                  <option value="">— انتخاب کریں —</option>
+                  <option value="پنجاب">پنجاب</option>
+                  <option value="سندھ">سندھ</option>
+                  <option value="خیبر پختونخوا">خیبر پختونخوا</option>
+                  <option value="بلوچستان">بلوچستان</option>
+                  <option value="گلگت بلتستان">گلگت بلتستان</option>
+                  <option value="آزاد جموں و کشمیر">آزاد جموں و کشمیر</option>
+                  <option value="اسلام آباد">اسلام آباد (وفاقی دارالحکومت)</option>
+                </select>
+                <span class="field-error"></span>
+              </div>
+              <div class="field">
+                <label for="presidentName">نام صدر ضلع</label>
+                <input type="text" id="presidentName" name="presidentName" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="presidentMobile">موبائل نمبر (صدر)</label>
+                <input type="tel" id="presidentMobile" name="presidentMobile" placeholder="03xxxxxxxxx" pattern="^03[0-9]{9}$">
+                <span class="field-error"></span>
+              </div>
+              <div class="field">
+                <label for="districtEmail">ضلعی ای میل ایڈریس <span class="req">*</span></label>
+                <input type="email" id="districtEmail" name="districtEmail" required autocomplete="off">
+                <span class="field-error"></span>
+              </div>
+              <div class="field">
+                <label for="secretaryName">نام سیکرٹری ضلع</label>
+                <input type="text" id="secretaryName" name="secretaryName" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="secretaryMobile">موبائل نمبر (سیکرٹری)</label>
+                <input type="tel" id="secretaryMobile" name="secretaryMobile" placeholder="03xxxxxxxxx" pattern="^03[0-9]{9}$">
+                <span class="field-error"></span>
+              </div>
+              <div class="field">
+                <label for="delegate2Name">مندوب نمبر 2 — نام</label>
+                <input type="text" id="delegate2Name" name="delegate2Name" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="delegate2Mobile">مندوب نمبر 2 — موبائل نمبر</label>
+                <input type="tel" id="delegate2Mobile" name="delegate2Mobile" placeholder="03xxxxxxxxx" pattern="^03[0-9]{9}$">
+                <span class="field-error"></span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= SECTION 1: Human Resource ================= -->
+        <section class="report-section" id="sec-1" data-section-title="افرادی قوت">
+          <button type="button" class="section-header" data-target="sec-1">
+            <span class="section-number" data-num="۱">۱</span>
+            <span class="section-title-block">
+              <span class="section-title">افرادی قوت</span>
+              <span class="section-sub">ارکان، امیدواران اور معاونین کی تعداد</span>
+            </span>
+            <span class="section-status" data-status-for="sec-1">نامکمل</span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="section-body" data-body="sec-1">
+            <h3 class="sub-heading">افرادی قوت کی تفصیل</h3>
+            <div class="table-scroll">
+              <table class="data-table" id="hrTable">
+                <thead>
+                  <tr>
+                    <th class="col-label">قسم</th>
+                    <th>سابقہ تعداد</th>
+                    <th>اضافہ</th>
+                    <th>کمی</th>
+                    <th>موجودہ تعداد</th>
+                    <th>سالانہ ہدف</th>
+                  </tr>
+                </thead>
+                <tbody id="hrTableBody"><!-- rendered by JS --></tbody>
+              </table>
+            </div>
+
+            <h3 class="sub-heading">کل ارکان کی تفصیل (ادارہ جات کے لحاظ سے)</h3>
+            <div class="table-scroll">
+              <table class="data-table" id="hrInstTable">
+                <thead>
+                  <tr>
+                    <th class="col-label">ادارہ</th>
+                    <th>کل تعداد ارکان</th>
+                  </tr>
+                </thead>
+                <tbody id="hrInstTableBody"><!-- rendered by JS --></tbody>
+                <tfoot>
+                  <tr>
+                    <td class="col-label">کل میزان</td>
+                    <td class="calc-cell" id="hrInstTotal">0</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+            <p class="hint" id="hrInstMismatch"></p>
+          </div>
+        </section>
+
+        <!-- ================= SECTION 2: Organizational Structure & Visits ================= -->
+        <section class="report-section" id="sec-2" data-section-title="تنظیمی ڈھانچہ و دورہ جات">
+          <button type="button" class="section-header" data-target="sec-2">
+            <span class="section-number" data-num="۲">۲</span>
+            <span class="section-title-block">
+              <span class="section-title">تنظیمی ڈھانچہ و دورہ جات</span>
+              <span class="section-sub">تحصیلیں، دورہ جات اور یونٹس</span>
+            </span>
+            <span class="section-status" data-status-for="sec-2">نامکمل</span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="section-body" data-body="sec-2">
+            <div class="field-grid">
+              <div class="field">
+                <label for="totalTehsils">مجموعی تحصیلوں کی تعداد</label>
+                <input type="number" min="0" id="totalTehsils" name="totalTehsils" inputmode="numeric">
+              </div>
+              <div class="field">
+                <label for="activeTehsils">تحصیلات جہاں تنظیم قائم ہے</label>
+                <input type="number" min="0" id="activeTehsils" name="activeTehsils" inputmode="numeric">
+                <span class="field-error"></span>
+              </div>
+              <div class="field">
+                <label for="presidentVisits">صدر ضلع کے دورہ جات</label>
+                <input type="number" min="0" id="presidentVisits" name="presidentVisits" inputmode="numeric">
+              </div>
+              <div class="field">
+                <label for="secretaryVisits">سیکرٹری ضلع کے دورہ جات</label>
+                <input type="number" min="0" id="secretaryVisits" name="secretaryVisits" inputmode="numeric">
+              </div>
+            </div>
+
+            <div class="unit-block" data-unit-block="residential">
+              <h3 class="sub-heading">رہائشی یونٹس</h3>
+              <div class="field-grid field-grid-3">
+                <div class="field">
+                  <label for="resUnitsPrev">سابقہ تعداد</label>
+                  <input type="number" min="0" id="resUnitsPrev" name="resUnitsPrev" inputmode="numeric">
+                </div>
+                <div class="field">
+                  <label for="resUnitsCurrent">موجودہ تعداد</label>
+                  <input type="number" min="0" id="resUnitsCurrent" name="resUnitsCurrent" inputmode="numeric" readonly class="calc-input">
+                </div>
+                <div class="field field-hint-only">
+                  <span class="hint">موجودہ تعداد نیچے موجود ناموں کی فہرست سے خودکار شمار ہوتی ہے۔</span>
+                </div>
+              </div>
+              <div class="dynamic-list" id="resUnitsList" data-list="resUnits"></div>
+              <button type="button" class="btn-add" data-add-list="resUnits">+ مزید شامل کریں</button>
+            </div>
+
+            <div class="unit-block" data-unit-block="educational">
+              <h3 class="sub-heading">تعلیمی یونٹس</h3>
+              <div class="field-grid field-grid-3">
+                <div class="field">
+                  <label for="eduUnitsPrev">سابقہ تعداد</label>
+                  <input type="number" min="0" id="eduUnitsPrev" name="eduUnitsPrev" inputmode="numeric">
+                </div>
+                <div class="field">
+                  <label for="eduUnitsCurrent">موجودہ تعداد</label>
+                  <input type="number" min="0" id="eduUnitsCurrent" name="eduUnitsCurrent" inputmode="numeric" readonly class="calc-input">
+                </div>
+                <div class="field field-hint-only">
+                  <span class="hint">موجودہ تعداد نیچے موجود ناموں کی فہرست سے خودکار شمار ہوتی ہے۔</span>
+                </div>
+              </div>
+              <div class="dynamic-list" id="eduUnitsList" data-list="eduUnits"></div>
+              <button type="button" class="btn-add" data-add-list="eduUnits">+ مزید شامل کریں</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= SECTION 3: Programs & Gatherings ================= -->
+        <section class="report-section" id="sec-3" data-section-title="پروگرامات و اجتماعات">
+          <button type="button" class="section-header" data-target="sec-3">
+            <span class="section-number" data-num="۳">۳</span>
+            <span class="section-title-block">
+              <span class="section-title">پروگرامات و اجتماعات</span>
+              <span class="section-sub">اجلاس، اجتماعات اور تربیتی نشستیں</span>
+            </span>
+            <span class="section-status" data-status-for="sec-3">نامکمل</span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="section-body" data-body="sec-3">
+            <div class="table-scroll">
+              <table class="data-table" id="progTable">
+                <thead>
+                  <tr>
+                    <th class="col-label">سرگرمی / پروگرام کا نام</th>
+                    <th>طے شدہ / ہدف</th>
+                    <th>منعقدہ تعداد</th>
+                    <th>اوسط حاضری</th>
+                    <th>% ماحصل</th>
+                  </tr>
+                </thead>
+                <tbody id="progTableBody"><!-- rendered by JS --></tbody>
+              </table>
+            </div>
+            <button type="button" class="btn-add" id="addProgRow">+ نئی سرگرمی شامل کریں</button>
+          </div>
+        </section>
+
+        <!-- ================= SECTION 4: Da'wah & Contacts ================= -->
+        <section class="report-section" id="sec-4" data-section-title="دعوت و روابط">
+          <button type="button" class="section-header" data-target="sec-4">
+            <span class="section-number" data-num="۴">۴</span>
+            <span class="section-title-block">
+              <span class="section-title">دعوت و روابط</span>
+              <span class="section-sub">قرآن حلقے، روابط اور انفرادی معاملات</span>
+            </span>
+            <span class="section-status" data-status-for="sec-4">نامکمل</span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="section-body" data-body="sec-4">
+            <div class="field-grid">
+              <div class="field"><label for="quranCircles">تعلیم القرآن حلقے (کل تعداد درسِ قرآن)</label><input type="number" min="0" id="quranCircles" name="quranCircles" inputmode="numeric"></div>
+              <div class="field"><label for="quranLocations">درسِ قرآن کے مقامات</label><input type="number" min="0" id="quranLocations" name="quranLocations" inputmode="numeric"></div>
+              <div class="field"><label for="studentTeacherContacts">طلباء و اساتذہ سے روابط</label><input type="number" min="0" id="studentTeacherContacts" name="studentTeacherContacts" inputmode="numeric"></div>
+              <div class="field"><label for="newInstitutionVisits">نئے اداروں کے دورہ جات</label><input type="number" min="0" id="newInstitutionVisits" name="newInstitutionVisits" inputmode="numeric"></div>
+              <div class="field"><label for="officialMeetings">حکام تعلیم سے ملاقاتیں</label><input type="number" min="0" id="officialMeetings" name="officialMeetings" inputmode="numeric"></div>
+              <div class="field"><label for="eduCamps">تعلیمی کیمپ</label><input type="number" min="0" id="eduCamps" name="eduCamps" inputmode="numeric"></div>
+              <div class="field"><label for="delegationsCount">تعداد وفود</label><input type="number" min="0" id="delegationsCount" name="delegationsCount" inputmode="numeric"></div>
+              <div class="field"><label for="literatureDistributed">تقسیمِ لٹریچر (تعداد)</label><input type="number" min="0" id="literatureDistributed" name="literatureDistributed" inputmode="numeric"></div>
+            </div>
+
+            <h3 class="sub-heading">انفرادی معاملات ارکان</h3>
+            <div class="field-grid">
+              <div class="field"><label for="dailyQuranReaders">ارکان جو روزانہ قرآن و حدیث کا مطالعہ کرتے ہیں</label><input type="number" min="0" id="dailyQuranReaders" name="dailyQuranReaders" inputmode="numeric"></div>
+              <div class="field"><label for="contactRule358">3 اساتذہ اور 5 طلباء سے ربط رکھنے والے ارکان</label><input type="number" min="0" id="contactRule358" name="contactRule358" inputmode="numeric"></div>
+              <div class="field"><label for="monthlyDonors1pc">ماہانہ 1% اعانت دینے والے ارکان</label><input type="number" min="0" id="monthlyDonors1pc" name="monthlyDonors1pc" inputmode="numeric"></div>
+              <div class="field"><label for="afkarSubscribers">افکار معلم کے خریدار</label><input type="number" min="0" id="afkarSubscribers" name="afkarSubscribers" inputmode="numeric"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= SECTION 5: Media & Social Media ================= -->
+        <section class="report-section" id="sec-5" data-section-title="شعبہ نشر و اشاعت و سوشل میڈیا">
+          <button type="button" class="section-header" data-target="sec-5">
+            <span class="section-number" data-num="۵">۵</span>
+            <span class="section-title-block">
+              <span class="section-title">شعبہ نشر و اشاعت و سوشل میڈیا</span>
+              <span class="section-sub">میڈیا سرگرمیاں اور اشاعتی امور</span>
+            </span>
+            <span class="section-status" data-status-for="sec-5">نامکمل</span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="section-body" data-body="sec-5">
+            <div class="field-grid">
+              <div class="field"><label for="mediaInchargeName">نام ذمہ دار</label><input type="text" id="mediaInchargeName" name="mediaInchargeName" autocomplete="off"></div>
+              <div class="field"><label for="mediaInchargeMobile">موبائل نمبر</label><input type="tel" id="mediaInchargeMobile" name="mediaInchargeMobile" placeholder="03xxxxxxxxx" pattern="^03[0-9]{9}$"><span class="field-error"></span></div>
+            </div>
+            <h3 class="sub-heading">سوشل میڈیا سرگرمیاں</h3>
+            <div class="field-grid">
+              <div class="field"><label for="socialPosts">سوشل میڈیا پوسٹس</label><input type="number" min="0" id="socialPosts" name="socialPosts" inputmode="numeric"></div>
+              <div class="field"><label for="whatsappMessages">واٹس ایپ پیغامات</label><input type="number" min="0" id="whatsappMessages" name="whatsappMessages" inputmode="numeric"></div>
+              <div class="field"><label for="facebookPosts">فیس بک پوسٹس</label><input type="number" min="0" id="facebookPosts" name="facebookPosts" inputmode="numeric"></div>
+              <div class="field"><label for="twitterPosts">ٹویٹر / ایکس پوسٹس</label><input type="number" min="0" id="twitterPosts" name="twitterPosts" inputmode="numeric"></div>
+            </div>
+            <h3 class="sub-heading">میڈیا و رسائل</h3>
+            <div class="field-grid">
+              <div class="field"><label for="newsIssued">جاری کردہ خبریں</label><input type="number" min="0" id="newsIssued" name="newsIssued" inputmode="numeric"></div>
+              <div class="field"><label for="newsPublished">شائع شدہ خبریں</label><input type="number" min="0" id="newsPublished" name="newsPublished" inputmode="numeric"></div>
+              <div class="field"><label for="pressConferences">پریس کانفرنس</label><input type="number" min="0" id="pressConferences" name="pressConferences" inputmode="numeric"></div>
+              <div class="field"><label for="afkarReceived">موصولہ افکار معلم</label><input type="number" min="0" id="afkarReceived" name="afkarReceived" inputmode="numeric"></div>
+              <div class="field"><label for="articlesSent">بھیجے گئے مضامین</label><input type="number" min="0" id="articlesSent" name="articlesSent" inputmode="numeric"></div>
+              <div class="field"><label for="pamphlets">پمفلٹ / بروشرز</label><input type="number" min="0" id="pamphlets" name="pamphlets" inputmode="numeric"></div>
+              <div class="field"><label for="columns">مضامین / کالمز</label><input type="number" min="0" id="columns" name="columns" inputmode="numeric"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= SECTION 6: Finance ================= -->
+        <section class="report-section" id="sec-6" data-section-title="شعبہ مالیات (بیت المال)">
+          <button type="button" class="section-header" data-target="sec-6">
+            <span class="section-number" data-num="۶">۶</span>
+            <span class="section-title-block">
+              <span class="section-title">شعبہ مالیات (بیت المال)</span>
+              <span class="section-sub">آمدن، اخراجات اور بقایاجات</span>
+            </span>
+            <span class="section-status" data-status-for="sec-6">نامکمل</span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="section-body" data-body="sec-6">
+            <div class="field-grid">
+              <div class="field"><label for="financeInchargeName">نام ناظم مالیات</label><input type="text" id="financeInchargeName" name="financeInchargeName" autocomplete="off"></div>
+              <div class="field"><label for="financeInchargeMobile">موبائل نمبر</label><input type="tel" id="financeInchargeMobile" name="financeInchargeMobile" placeholder="03xxxxxxxxx" pattern="^03[0-9]{9}$"><span class="field-error"></span></div>
+            </div>
+            <h3 class="sub-heading">ضلعی آمدن و اخراجات</h3>
+            <div class="table-scroll">
+              <table class="data-table" id="financeTable">
+                <thead>
+                  <tr>
+                    <th class="col-label">مد</th>
+                    <th>سابقہ بقایا (Rs)</th>
+                    <th>عائد شدہ / جمع شدہ رقم (Rs)</th>
+                    <th>ادا شدہ / خرچ شدہ رقم (Rs)</th>
+                    <th>موجودہ بدست / بقایا (Rs)</th>
+                  </tr>
+                </thead>
+                <tbody id="financeTableBody"><!-- rendered by JS --></tbody>
+                <tfoot>
+                  <tr>
+                    <td class="col-label">کل میزان</td>
+                    <td class="calc-cell" id="finTotalPrev">0</td>
+                    <td class="calc-cell" id="finTotalIn">0</td>
+                    <td class="calc-cell" id="finTotalOut">0</td>
+                    <td class="calc-cell" id="finTotalBalance">0</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= SECTION 7: Majlis-e-Fikr ================= -->
+        <section class="report-section" id="sec-7" data-section-title="مجلس فکر">
+          <button type="button" class="section-header" data-target="sec-7">
+            <span class="section-number" data-num="۷">۷</span>
+            <span class="section-title-block">
+              <span class="section-title">مجلس فکر</span>
+              <span class="section-sub">اجلاس اور سیمینار کی تفصیل</span>
+            </span>
+            <span class="section-status" data-status-for="sec-7">نامکمل</span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="section-body" data-body="sec-7">
+            <div class="field-grid">
+              <div class="field"><label for="fikrInchargeName">نام نگران</label><input type="text" id="fikrInchargeName" name="fikrInchargeName" autocomplete="off"></div>
+              <div class="field"><label for="fikrInchargeMobile">موبائل نمبر</label><input type="tel" id="fikrInchargeMobile" name="fikrInchargeMobile" placeholder="03xxxxxxxxx" pattern="^03[0-9]{9}$"><span class="field-error"></span></div>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table" id="fikrTable">
+                <thead>
+                  <tr>
+                    <th class="col-label">سرگرمی</th>
+                    <th>طے شدہ</th>
+                    <th>منعقدہ</th>
+                    <th>اوسط حاضری</th>
+                  </tr>
+                </thead>
+                <tbody id="fikrTableBody"><!-- rendered by JS --></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= SECTION 8: Higher Education ================= -->
+        <section class="report-section" id="sec-8" data-section-title="شعبہ اعلیٰ تعلیم (جامعات)">
+          <button type="button" class="section-header" data-target="sec-8">
+            <span class="section-number" data-num="۸">۸</span>
+            <span class="section-title-block">
+              <span class="section-title">شعبہ اعلیٰ تعلیم (جامعات)</span>
+              <span class="section-sub">جامعات کی سطح پر انتخابات</span>
+            </span>
+            <span class="section-status" data-status-for="sec-8">نامکمل</span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="section-body" data-body="sec-8">
+            <div class="field-grid">
+              <div class="field"><label for="heInchargeName">نام نگران</label><input type="text" id="heInchargeName" name="heInchargeName" autocomplete="off"></div>
+              <div class="field"><label for="heInchargeMobile">موبائل نمبر</label><input type="tel" id="heInchargeMobile" name="heInchargeMobile" placeholder="03xxxxxxxxx" pattern="^03[0-9]{9}$"><span class="field-error"></span></div>
+            </div>
+            <div class="field">
+              <span class="label-like">جامعات کی سطح پر انتخابات میں حصہ لیا؟</span>
+              <div class="radio-row">
+                <label class="radio-opt"><input type="radio" name="heParticipated" value="ہاں"> ہاں</label>
+                <label class="radio-opt"><input type="radio" name="heParticipated" value="نہیں"> نہیں</label>
+              </div>
+            </div>
+            <div class="field-grid field-grid-1">
+              <div class="field"><label for="heSeatDetail">کس سیٹ پر؟</label><textarea id="heSeatDetail" name="heSeatDetail" rows="2"></textarea></div>
+              <div class="field"><label for="heResultDetail">نتائج کی تفصیل</label><textarea id="heResultDetail" name="heResultDetail" rows="3"></textarea></div>
+              <div class="field"><label for="heWinnersNames">جیتنے والے امیدواروں کے نام</label><textarea id="heWinnersNames" name="heWinnersNames" rows="3"></textarea></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= SECTION 9: Women Wing ================= -->
+        <section class="report-section" id="sec-9" data-section-title="شعبہ خواتین">
+          <button type="button" class="section-header" data-target="sec-9">
+            <span class="section-number" data-num="۹">۹</span>
+            <span class="section-title-block">
+              <span class="section-title">شعبہ خواتین</span>
+              <span class="section-sub">خواتین ارکان، امیدواران اور معاونین</span>
+            </span>
+            <span class="section-status" data-status-for="sec-9">نامکمل</span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="section-body" data-body="sec-9">
+            <div class="field-grid">
+              <div class="field"><label for="womenInchargeName">نام نگران</label><input type="text" id="womenInchargeName" name="womenInchargeName" autocomplete="off"></div>
+              <div class="field"><label for="womenInchargeMobile">موبائل نمبر</label><input type="tel" id="womenInchargeMobile" name="womenInchargeMobile" placeholder="03xxxxxxxxx" pattern="^03[0-9]{9}$"><span class="field-error"></span></div>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table" id="womenTable">
+                <thead>
+                  <tr>
+                    <th class="col-label">قسم</th>
+                    <th>گورنمنٹ</th>
+                    <th>پرائیویٹ</th>
+                    <th>کل تعداد</th>
+                  </tr>
+                </thead>
+                <tbody id="womenTableBody"><!-- rendered by JS --></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= SECTION 10: Education & Research ================= -->
+        <section class="report-section" id="sec-10" data-section-title="شعبہ تعلیم و تحقیق">
+          <button type="button" class="section-header" data-target="sec-10">
+            <span class="section-number" data-num="۱۰">۱۰</span>
+            <span class="section-title-block">
+              <span class="section-title">شعبہ تعلیم و تحقیق</span>
+              <span class="section-sub">سیمینارز، ورکشاپس اور تحقیقی مقالات</span>
+            </span>
+            <span class="section-status" data-status-for="sec-10">نامکمل</span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="section-body" data-body="sec-10">
+            <div class="field-grid">
+              <div class="field"><label for="researchInchargeName">نام نگران</label><input type="text" id="researchInchargeName" name="researchInchargeName" autocomplete="off"></div>
+              <div class="field"><label for="researchInchargeMobile">موبائل نمبر</label><input type="tel" id="researchInchargeMobile" name="researchInchargeMobile" placeholder="03xxxxxxxxx" pattern="^03[0-9]{9}$"><span class="field-error"></span></div>
+              <div class="field"><label for="eduSeminars">تعلیمی سیمینارز</label><input type="number" min="0" id="eduSeminars" name="eduSeminars" inputmode="numeric"></div>
+              <div class="field"><label for="trainingWorkshops">تربیتی ورکشاپس</label><input type="number" min="0" id="trainingWorkshops" name="trainingWorkshops" inputmode="numeric"></div>
+              <div class="field"><label for="curriculumReviews">جائزہ نصابی کتب</label><input type="number" min="0" id="curriculumReviews" name="curriculumReviews" inputmode="numeric"></div>
+              <div class="field"><label for="researchPapers">شائع شدہ تحقیقی مقالات</label><input type="number" min="0" id="researchPapers" name="researchPapers" inputmode="numeric"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= SECTION 11: Student Welfare ================= -->
+        <section class="report-section" id="sec-11" data-section-title="شعبہ امداد طلبہ">
+          <button type="button" class="section-header" data-target="sec-11">
+            <span class="section-number" data-num="۱۱">۱۱</span>
+            <span class="section-title-block">
+              <span class="section-title">شعبہ امداد طلبہ</span>
+              <span class="section-sub">طلبہ کی امداد اور تقسیم شدہ سامان</span>
+            </span>
+            <span class="section-status" data-status-for="sec-11">نامکمل</span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="section-body" data-body="sec-11">
+            <div class="field-grid">
+              <div class="field"><label for="welfareInchargeName">نام نگران</label><input type="text" id="welfareInchargeName" name="welfareInchargeName" autocomplete="off"></div>
+              <div class="field"><label for="welfareInchargeMobile">موبائل نمبر</label><input type="tel" id="welfareInchargeMobile" name="welfareInchargeMobile" placeholder="03xxxxxxxxx" pattern="^03[0-9]{9}$"><span class="field-error"></span></div>
+              <div class="field"><label for="studentsHelped">مدد کیے گئے طلبہ</label><input type="number" min="0" id="studentsHelped" name="studentsHelped" inputmode="numeric"></div>
+              <div class="field"><label for="totalSpentStudents">کل خرچ (Rs)</label><input type="number" min="0" id="totalSpentStudents" name="totalSpentStudents" inputmode="numeric"></div>
+            </div>
+            <div class="field field-grid-1">
+              <label for="itemsDistributed">تقسیم کردہ سامان کی نوعیت (مثلاً یونیفارم، کتب)</label>
+              <textarea id="itemsDistributed" name="itemsDistributed" rows="3"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= SECTION 12: Teachers Welfare ================= -->
+        <section class="report-section" id="sec-12" data-section-title="شعبہ بہبود اساتذہ">
+          <button type="button" class="section-header" data-target="sec-12">
+            <span class="section-number" data-num="۱۲">۱۲</span>
+            <span class="section-title-block">
+              <span class="section-title">شعبہ بہبود اساتذہ</span>
+              <span class="section-sub">مسائل، انتخابات اور نئے شامل افراد</span>
+            </span>
+            <span class="section-status" data-status-for="sec-12">نامکمل</span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="section-body" data-body="sec-12">
+            <div class="field-grid">
+              <div class="field"><label for="teachersWelfareInchargeName">نام نگران</label><input type="text" id="teachersWelfareInchargeName" name="teachersWelfareInchargeName" autocomplete="off"></div>
+              <div class="field"><label for="teachersWelfareInchargeMobile">موبائل نمبر</label><input type="tel" id="teachersWelfareInchargeMobile" name="teachersWelfareInchargeMobile" placeholder="03xxxxxxxxx" pattern="^03[0-9]{9}$"><span class="field-error"></span></div>
+              <div class="field"><label for="issuesResolved">حل کیے گئے مسائل</label><input type="number" min="0" id="issuesResolved" name="issuesResolved" inputmode="numeric"></div>
+              <div class="field"><label for="guidanceCamps">رہنمائی کیمپس</label><input type="number" min="0" id="guidanceCamps" name="guidanceCamps" inputmode="numeric"></div>
+              <div class="field"><label for="newsIssuedPublished">جاری / شائع شدہ خبریں</label><input type="number" min="0" id="newsIssuedPublished" name="newsIssuedPublished" inputmode="numeric"></div>
+              <div class="field"><label for="newMembersAdded">نئے شامل افراد</label><input type="number" min="0" id="newMembersAdded" name="newMembersAdded" inputmode="numeric"></div>
+            </div>
+            <div class="field-grid field-grid-1">
+              <div class="field"><label for="collegeSchoolElections">کالج و سکولز انتخابات کی تفصیل اور جیتنے والے امیدوار</label><textarea id="collegeSchoolElections" name="collegeSchoolElections" rows="3"></textarea></div>
+              <div class="field"><label for="associationsSupport">ایسوسی ایشنز و تحریکیں تعاون</label><textarea id="associationsSupport" name="associationsSupport" rows="3"></textarea></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= SECTION 13: Remarks ================= -->
+        <section class="report-section" id="sec-13" data-section-title="ضلعی نظم کا تبصرہ / اہم تجاویز">
+          <button type="button" class="section-header" data-target="sec-13">
+            <span class="section-number" data-num="۱۳">۱۳</span>
+            <span class="section-title-block">
+              <span class="section-title">ضلعی نظم کا تبصرہ / اہم تجاویز</span>
+              <span class="section-sub">کارکردگی، مسائل یا تجاویز</span>
+            </span>
+            <span class="section-status" data-status-for="sec-13">نامکمل</span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="section-body" data-body="sec-13">
+            <div class="field field-grid-1">
+              <label for="districtRemarks">تفصیلی تبصرہ</label>
+              <textarea id="districtRemarks" name="districtRemarks" rows="8" placeholder="ضلعی کارکردگی، درپیش مسائل یا تجاویز یہاں تحریر کریں..."></textarea>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== Submit bar ===== -->
+        <div class="submit-bar">
+          <div class="submit-bar-info">
+            <p id="submitHint">جمع کروانے سے پہلے تمام لازمی خانے (<span class="req">*</span>) مکمل کریں۔</p>
+            <p class="autosave-note" id="autosaveNote"></p>
+          </div>
+          <div class="submit-bar-actions">
+            <button type="button" class="btn-secondary" id="btnSaveDraft">مسودہ محفوظ کریں</button>
+            <button type="button" class="btn-secondary" id="btnPreview">جائزہ لیں</button>
+            <button type="submit" class="btn-primary" id="btnSubmit">رپورٹ جمع کروائیں</button>
+          </div>
+        </div>
+
+      </form>
+    </main>
+  </div>
+</div>
+
+<!-- ===== Preview / Summary Modal ===== -->
+<div class="modal-overlay" id="previewModal" aria-hidden="true">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+    <div class="modal-header">
+      <h2 id="previewTitle">رپورٹ کا جائزہ</h2>
+      <button type="button" class="modal-close" id="closePreview" aria-label="بند کریں">✕</button>
+    </div>
+    <div class="modal-body" id="previewBody"><!-- rendered by JS --></div>
+    <div class="modal-footer">
+      <button type="button" class="btn-secondary" id="closePreviewBtn">بند کریں</button>
+      <button type="button" class="btn-primary" id="printPreview">پرنٹ کریں</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Toast ===== -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ===== Submitting overlay ===== -->
+<div class="submit-overlay" id="submitOverlay" aria-hidden="true">
+  <div class="spinner"></div>
+  <p id="submitOverlayText">رپورٹ جمع کروائی جا رہی ہے…</p>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
